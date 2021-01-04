@@ -50,3 +50,6 @@ def showImage():
 
 showImage()
 ```
+
+[openCV 이미지 전처리 참고 레퍼런스1](https://jaehyeongan.github.io/2020/02/15/OpenCV%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-%EA%B8%B0%EC%B4%88-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B2%98%EB%A6%AC/)
+[openCV 이미지 전처리 참고 레퍼런스2](https://ivo-lee.tistory.com/91)
