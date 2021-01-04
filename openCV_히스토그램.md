@@ -9,3 +9,5 @@ img = cv2.imread(imgFile,0)
 plt.hist(img.ravel(), 256, [0,256]);
 plt.show()
 ```
+
+[참고자료1](http://www.gisdeveloper.co.kr/?p=6634)
