@@ -14,6 +14,11 @@
 
 ### [실습현황]
 * 이미지 불러오기
+```python
+imgFile = "resource/img.jpg" # 파일 위치 저장
+
+img = cv2.imread(imgFile, cv2.IMREAD_GRAYSCALE) #필요한 파일을 읽어옵니다.
+```
 * 이미지 사이즈 조절
 * 흑백 이미지 로드
 * 이미지 블러 처리
