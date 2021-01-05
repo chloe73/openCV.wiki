@@ -151,3 +151,5 @@ plt.show()
 
 > 출력화면
 ![주석 2021-01-05 193353](https://user-images.githubusercontent.com/76721795/103636334-2aae9680-4f8d-11eb-858f-af3ed04a3c2a.jpg)
+
+[colorization 참고자료](https://www.youtube.com/watch?v=A4-B_39Rgco)
