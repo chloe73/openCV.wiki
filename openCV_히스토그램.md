@@ -154,7 +154,6 @@ plt.show()
 ```
 # C++코드
 
----
 
 ## openCV Histogram
 
