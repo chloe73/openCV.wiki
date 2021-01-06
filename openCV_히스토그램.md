@@ -153,4 +153,69 @@ plt.title("Histogram color", fontsize=18)
 plt.show()
 ```
 
+## openCV Histogram
+
+```cpp
+#include "opencv2/objdetect/objdetect.hpp"
+#include "opencv2/highgui/highgui.hpp"
+#include "opencv2/imgproc/imgproc.hpp"
+
+#include <iostream>
+
+using namespace std;
+using namespace cv;
+
+int main()
+{
+    cv::Mat gray = cv::imread("111.jpg", IMREAD_GRAYSCALE);
+    cv::namedWindow("Gray", 1);
+    cv::imshow("Gray", gray);
+
+    /// Initialize parameters
+    int histSize = 256;    // bin size
+    float range[] = { 0, 255 };
+    const float* ranges[] = { range };
+
+    /// Calculate histogram
+    cv::MatND hist;
+    cv::calcHist(&gray, 1, 0, cv::Mat(), hist, 1, &histSize, ranges, true, false);
+
+    /// Show the calculated histogram in command window
+    double total;
+    total = gray.rows * gray.cols;
+
+    for (int h = 0; h < histSize; h++)
+    {
+        float binVal = hist.at<float>(h);
+        std::cout << " " << binVal;
+    }
+
+    /// Plot the histogram
+    int hist_w = 512;
+    int hist_h = 400;
+    int bin_w = cvRound((double)hist_w / histSize);
+
+    cv::Mat histImage(hist_h, hist_w, CV_8UC1, cv::Scalar(0, 0, 0));
+    cv::normalize(hist, hist, 0, histImage.rows, NORM_MINMAX, -1, cv::Mat());
+
+    for (int i = 1; i < histSize; i++)
+    {
+        line(histImage, cv::Point(bin_w * (i - 1), hist_h - cvRound(hist.at<float>(i - 1))),
+            cv::Point(bin_w * (i), hist_h - cvRound(hist.at<float>(i))),
+            cv::Scalar(255, 0, 0), 2, 8, 0);
+    }
+
+    cv::namedWindow("Result", 1);
+    cv::imshow("Result", histImage);
+
+    cv::waitKey(0);
+
+    return 0;
+}
+```
+
+## [출력결과]
+
+![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/36fbd585-e804-491f-94c3-670f927ba4b3/result_c.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/36fbd585-e804-491f-94c3-670f927ba4b3/result_c.png)
+
 [참고자료1](http://www.gisdeveloper.co.kr/?p=6634)
