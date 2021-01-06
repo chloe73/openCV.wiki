@@ -152,9 +152,9 @@ plt.title("Histogram color", fontsize=18)
 
 plt.show()
 ```
-# C++코드
+# ✅C++코드
 
-
+    
 ## openCV Histogram
 
 ```cpp
