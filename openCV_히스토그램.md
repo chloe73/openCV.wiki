@@ -216,6 +216,6 @@ int main()
 
 ## [출력결과]
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/36fbd585-e804-491f-94c3-670f927ba4b3/result_c.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/36fbd585-e804-491f-94c3-670f927ba4b3/result_c.png)
+![result_c++](https://user-images.githubusercontent.com/50287759/103785297-637a6880-507e-11eb-98c1-e46395fa2f16.png)     
 
 [참고자료1](http://www.gisdeveloper.co.kr/?p=6634)
