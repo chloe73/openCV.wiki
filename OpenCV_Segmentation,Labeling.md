@@ -232,3 +232,178 @@ int main() {
 
 ## 📁[출력결과]
 ![Untitled5](https://user-images.githubusercontent.com/76721795/104119119-d7fc2280-5370-11eb-9fd9-adac4b14bce7.png)
+
+## 🌐C++ 참고 레퍼런스 자료
+
+[https://yeoeun-ji.tistory.com/17](https://yeoeun-ji.tistory.com/17)
+
+[https://sss20-02.tistory.com/26](https://sss20-02.tistory.com/26)
+
+라벨링 
+
+[https://webnautes.tistory.com/823](https://webnautes.tistory.com/823)
+
+[https://eehoeskrap.tistory.com/279](https://eehoeskrap.tistory.com/279)
+
+[https://poorman.tistory.com/176](https://poorman.tistory.com/176)
+
+# Python
+
+## 세그먼테이션
+Watershed 알고리즘은 노이즈 등으로 인해서 영상 분할이 필요 이상으로 될수 있다.
+
+그래서 OpenCV에서는 마커 기반 watershed 알고리즘을 구현한다
+
+병합이 될 계곡점과 병합이 되지 않을 계곡점을 지정해주는 방법이다.
+
+ Watershed 알고리즘을 적용하기 전에 영역을 나누어 라벨을 부여해준다.
+
+오브젝트라고 생각되는 영역과 배경이라고 생각되는 영역에 라벨을 부여한다.
+
+확실하지 않은 영역은 라벨을 0으로 부여한다.
+
+→ 이런식으로 이미지에 라벨을 부여하는 것을 **마커** 라고 한다.
+
+이제부터  Watershed 알고리즘을 적용한다.
+
+마커 지점부터 시작하여 라벨값이 0인 영역에 대한 라벨값을 업데이트한다.
+
+오브젝트 사이의 경계의 라벨은 -1이 된다.
+
+![Untitled](https://user-images.githubusercontent.com/76721795/104119315-d4b56680-5371-11eb-9cde-b15232efd58e.png)
+
+이 이미지는 동전이 서로 붙어 있다.
+
+watershed 알고리즘과 Distance Transform을 사용하여 서로 붙어있는 동전을 분리해보겠습니다.
+
+```python
+import numpy as np
+import cv2 as cv
+
+img = cv2.imread("C:/Users/ParkSangHoon/Desktop/OpenCV_ img_files/coins2.png")
+gray = cv.cvtColor(img, cv.COLOR_BGR2GRAY)
+ret, thresh = cv.threshold(gray, 0, 255, cv.THRESH_BINARY_INV + cv.THRESH_OTSU)
+ 
+cv.imshow("result", thresh)
+cv.waitKey(0)
+```
+
+> 출력화면
+
+![Untitl2ed](https://user-images.githubusercontent.com/76721795/104119316-d5e69380-5371-11eb-8453-6756e5b7ec80.png)
+
+이제 오프닝을  적용하여 노이즈를 제거하고 팽창(dilate) 연산을 적용하여 동전 영역 내에 있을 수 있는 공백을 매꾼다.
+
+동전이 검출될 수 있는 배경 영역 = sure_bg 
+
+```python
+kernel = np.ones((3,3),np.uint8)
+opening = cv.morphologyEx(thresh,cv.MORPH_OPEN,kernel, iterations = 2)
+
+sure_bg = cv.dilate(opening,kernel,iterations=3)
+```
+
+동전 중앙 부분을 검출하기 위해서 distance transform를 적용한 후 이진화를 합니다
+
+오른쪽 이미지가 동전 영역이 확실한 동전 중앙 영역(sure_fg)입니다.
+
+```python
+dist_transform = cv.distanceTransform(opening, cv.DIST_L2, 5)
+result_dist_transform = cv.normalize(dist_transform, None, 255, 0, cv.NORM_MINMAX, cv.CV_8UC1)
+ret, sure_fg = cv.threshold(dist_transform, 0.7*dist_transform.max(),255, cv.THRESH_BINARY)
+```
+![Untitl3ed](https://user-images.githubusercontent.com/76721795/104119317-d717c080-5371-11eb-974a-a7745e1522a7.png)
+
+배경 영역(sure_bg)에서 동전 중앙 영역(sure_fg)를 뺀다.
+
+```python
+sure_fg = np.uint8(sure_fg)
+unknown = cv.subtract(sure_bg,sure_fg)
+```
+
+아래 이미지처럼 동전인지 배경인지 아직은 알 수 없는 영역이 존재하게 된다.
+
+![Untit4led](https://user-images.githubusercontent.com/76721795/104119319-d848ed80-5371-11eb-8b46-f036f0baa219.png)
+
+동전 중앙 영역 이미지를 라벨링한 후 아직 동전인지 배경인지 알 수 없는 영역의 라벨값을 0으로 지정한다.
+
+배경이 확실한 영역은 1이 된다.
+
+```python
+# Marker labelling
+ret, markers = cv.connectedComponents(sure_fg)
+
+# Add one to all labels so that sure background is not 0, but 1
+markers = markers+1
+
+# Now, mark the region of unknown with zero
+markers[unknown==255] = 0
+```
+
+watershed 알고리즘을 적용하면 동전 외곽은 라벨값으로 -1을 가지며 배경은 라벨값으로 1을 갖게됩니다.
+
+```python
+markers = cv.watershed(img, markers)
+
+img[markers == -1] = [255, 0, 0]
+img[markers == 1] = [255, 255, 0]
+```
+
+![Unt5itled](https://user-images.githubusercontent.com/76721795/104119321-d97a1a80-5371-11eb-9f88-154bd556ba88.png)
+> 전체코드
+
+```python
+import numpy as np
+import cv2 as cv
+
+img = cv.imread("C:/Users/ParkSangHoon/Desktop/OpenCV_ img_files/coins2.png")
+gray = cv.cvtColor(img, cv.COLOR_BGR2GRAY)
+ret, thresh = cv.threshold(gray, 0, 255, cv.THRESH_BINARY_INV + cv.THRESH_OTSU)
+
+# noise removal
+kernel = np.ones((3,3),np.uint8)
+opening = cv.morphologyEx(thresh,cv.MORPH_OPEN,kernel, iterations = 2)
+
+# sure background area
+sure_bg = cv.dilate(opening,kernel,iterations=3)
+
+# Finding sure foreground area
+dist_transform = cv.distanceTransform(opening, cv.DIST_L2, 5)
+result_dist_transform = cv.normalize(dist_transform, None, 255, 0, cv.NORM_MINMAX, cv.CV_8UC1)
+ret, sure_fg = cv.threshold(dist_transform, 0.7*dist_transform.max(),255, cv.THRESH_BINARY)
+
+# Finding unknown region
+sure_fg = np.uint8(sure_fg)
+unknown = cv.subtract(sure_bg,sure_fg)
+
+# Marker labelling
+ret, markers = cv.connectedComponents(sure_fg)
+
+# Add one to all labels so that sure background is not 0, but 1
+markers = markers+1
+
+# Now, mark the region of unknown with zero
+markers[unknown==255] = 0
+
+markers = cv.watershed(img, markers)
+
+img[markers == -1] = [255, 0, 0]
+img[markers == 1] = [255, 255, 0]
+
+cv.imshow("dist_transform", result_dist_transform)
+cv.imshow("unknown", unknown)
+cv.imshow("sure_fg", sure_fg)
+cv.imshow("sure_bg", sure_bg)
+cv.imshow("result", img)
+cv.waitKey(0)
+```
+
+## 🌐참고 레퍼런스
+
+ [https://leechamin.tistory.com/281](https://leechamin.tistory.com/281)
+
+[https://blog.naver.com/samsjang/220601488606](https://blog.naver.com/samsjang/220601488606)
+
+[https://webnautes.tistory.com/1281](https://webnautes.tistory.com/1281)
+
+[https://opencv-python.readthedocs.io/en/latest/doc/27.imageWaterShed/imageWaterShed.html](https://opencv-python.readthedocs.io/en/latest/doc/27.imageWaterShed/imageWaterShed.html)
