@@ -407,3 +407,150 @@ cv.waitKey(0)
 [https://webnautes.tistory.com/1281](https://webnautes.tistory.com/1281)
 
 [https://opencv-python.readthedocs.io/en/latest/doc/27.imageWaterShed/imageWaterShed.html](https://opencv-python.readthedocs.io/en/latest/doc/27.imageWaterShed/imageWaterShed.html)
+
+# 라벨링
+라벨링(labeling)이란?
+
+- 이진화한 이미지에서 객체를 각각 분별하기 위해 인접한 픽셀 값들끼리 그룹화하여 번호를 매긴 것이다.
+- 라벨링은 좌측 상단부터 우측 상단 방향으로 이동하면서 번호를 부여한다.
+
+![2247AC38530DCCF731](https://user-images.githubusercontent.com/76721795/104119457-b7cd6300-5372-11eb-9218-147906270296.png)
+4방향 라벨링은 한 픽셀을 중심으로 십자가 모양으로 인접한 픽셀을 그룹화한다.
+
+<img width="380" alt="_2021-01-08__6 19 30" src="https://user-images.githubusercontent.com/76721795/104119459-b8fe9000-5372-11eb-9f5c-3e24691fb580.png">
+
+<img width="1447" alt="_2021-01-08__6 29 55" src="https://user-images.githubusercontent.com/76721795/104119461-bac85380-5372-11eb-9150-43a421d918c7.png">
+8방향 라벨링은 십자가 모양에 대각선 방향까지 고려하여 인접한 픽셀을 그룹화하는 방식이다.
+
+<img width="578" alt="_2021-01-08__7 03 35" src="https://user-images.githubusercontent.com/76721795/104119462-bbf98080-5372-11eb-8f95-74aa3442c9ec.png">
+<img width="881" alt="_2021-01-08__7 08 09" src="https://user-images.githubusercontent.com/76721795/104119464-bd2aad80-5372-11eb-8cd0-bc3fa2b425f6.png">
+
+# Labeling 구현하기
+
+- 레이블링(라벨링) 알고리즘에서 0은 배경 1이상은 객체(Object)로 판단한다.
+
+레이블링 함수  cv2.connectedComponents()
+
+- 레이블링 함수를 이용하여 레이블맵을 생성할 수 있다.
+
+### 레이블링 함수
+
+```python
+retval, labels = cv2.connectedComponent(image, lable=None, connectivity=None, ltype=None) 
+```
+
+- return
+    - retval: 객체 개수 +1(배경) 을 반환
+    - labels: 레이블맵 행렬 반환
+- parameter
+    - image: 8비트 1채널 영상
+    - labels: 레이블 맵 행렬(입력 영상과 같은 크기, numpy.ndarray)
+    - connectivity: 4 또는 8(default)
+    - type: label 타입. cv2.CV_32S(default) 또는 cv2.CV_16S
+
+```python
+import cv2 as cv
+
+#이미지를 흑백으로 불러온 후 바이너리로 변환(이진화)
+img = cv.imread("test.jpg", cv.IMREAD_GRAYSCALE)
+ret, binar = cv.threshold(img, 0, 255, cv.THRESH_OTSU)
+
+#레이블링
+retval, labels = cv2.connectedComponent(binar)
+```
+
+### 객체 정보를 함께 반환하는 레이블링 함수
+
+객체 정보를 함께 반환하는 레이블링 함수 cv2.connectedComponentsWithStats()
+
+- object의 위치와 크기, 중심위치, 픽셀면적을 반환한다
+
+```python
+retval, labels, stats, centroids = cv2.connectedComponentsWithStats(image, labels=None, stats=None, centroids=None, connectivity=None, ltype=None)
+```
+
+- return
+    - retval: 객체 개수 +1(배경) 을 반환
+    - labels: 레이블맵 행렬 반환
+    - stats: N행 5열, N은 retval 값이며, 5열에는 x, y, width, height, area 순으로 저장됨
+    - centroids: N행 2열, 2열에는 무게중심 좌표인 x, y가 저장됨
+- parameter
+    - image: 8비트 1채널 영상
+    - labels: 레이블 맵 행렬(입력 영상과 같은 크기, numpy.ndarray)
+    - stats: 각 Object의 바운딩 박스, 픽셀 면적을 담은 행렬(numpy.ndaeeay.shape(N, 5), dtype=numpy.int32)
+    - centroids: 각 객체의 무게 중심 위치 정보를 담은 행렬 numpy.ndarray. shape=(N, 2), dtype=numpy.float64.
+    - connectivity: 4 또는 8(default)
+    - ltype: label 타입. cv2.CV_32S(default) 또는 cv2.CV_16S
+
+```python
+import cv2 as cv
+
+#이미지를 흑백으로 불러온 후 바이너리로 변환(이진화)
+img = cv.imread("test.jpg", cv.IMREAD_GRAYSCALE)
+ret, binar = cv.threshold(img, 0, 255, cv.THRESH_OTSU)
+
+#레이블링
+retval, labels, stats, centroids = cv2.connectedComponentWithStats(binar)
+```
+
+### 예제
+
+```python
+import cv2 as cv
+import random
+
+def setRandColor(min=0, max=255): #랜덤색상을 반환하는 함수
+    while True:
+        r = random.randrange(0, max)
+        g = random.randrange(0, max)
+        b = random.randrange(0, max)
+        if not(r < min and g < min and b < min):
+            return r, g, b
+
+source = "source/test.jpeg"
+origin = cv.imread(source, cv.IMREAD_COLOR)
+origin = cv.resize(origin, (720, 720))
+img = cv.cvtColor(origin, cv.COLOR_BGR2GRAY)
+img = cv.GaussianBlur(img, (9, 9), 0)
+
+ret, binar = cv.threshold(img, 0, 255, cv.THRESH_OTSU)
+cv.imshow("binar", binar)
+cnt, labels, stats, centroid = cv.connectedComponentsWithStats(binar)
+count = 0
+for i in range(0, cnt):
+    (x, y, w, h, area) = stats[i]
+    if area < 100:
+        continue
+    if area > 1500:
+        continue
+    if w > 700:
+        continue
+    if h > 700:
+        continue
+
+    cv.rectangle(origin, (x, y, w, h), (0, 255, 255))
+    count += 1
+    string = str(count)
+    cv.putText(origin, string, (x, y), cv.FONT_HERSHEY_PLAIN, 1.2, setRandColor(128, 255))
+
+cv.imshow("Labeling", origin)
+cv.waitKey(0)
+cv.destroyAllWindows()
+```
+
+<img width="832" alt="_2021-01-08__9 52 47" src="https://user-images.githubusercontent.com/76721795/104119466-bf8d0780-5372-11eb-82bb-95fb4d76395c.png">
+<img width="832" alt="_2021-01-08__9 51 50" src="https://user-images.githubusercontent.com/76721795/104119467-c156cb00-5372-11eb-857d-687e3cd6e887.png">
+
+## 참조
+
+[https://eehoeskrap.tistory.com/279](https://eehoeskrap.tistory.com/279)
+
+[https://webnautes.tistory.com/823](https://webnautes.tistory.com/823)
+
+[https://poorman.tistory.com/176](https://poorman.tistory.com/176)
+
+[https://jvvp.tistory.com/1085](https://jvvp.tistory.com/1085)
+
+[https://deep-learning-study.tistory.com/228](https://deep-learning-study.tistory.com/228)
+
+[https://devmonster.tistory.com/22](https://devmonster.tistory.com/22)
