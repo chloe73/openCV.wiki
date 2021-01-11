@@ -13,7 +13,7 @@ Develop tools > Pycharm > Download
 
 `python -m pip install opencv-python`
 
-입력을 하면 손쉽게 파이썬으로 opencv를 다룰 수 있다.
+입력을 하면 쉽고 빠르게 opencv를 파이썬으로 다운받아 사용할 수 있다.
 
 ### 이미지 테스트 코드
 ![3](https://user-images.githubusercontent.com/60957961/104197674-a9617300-5468-11eb-9d1b-80c736168b67.png)
