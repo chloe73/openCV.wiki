@@ -23,7 +23,7 @@ import numpy as np
 import cv2
 
  def showImage():
-   imgfile = '본인이 만든 파일명/사진명.jpg'
+   imgfile = '본인이 만든 파일명/사진명.확장자'
    img = cv2.imread(imgfile, cv2.IMREAD_COLOR)
 
    cv2.imshow('사진명', img)
