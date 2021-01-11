@@ -6,6 +6,7 @@
 [파이참 공식 홈페이지](https://www.jetbrains.com/pycharm/)에서 파이참을 설치한다.
 Develop tools > Pycharm > Download
 
+
 ![2](https://user-images.githubusercontent.com/60957961/104195776-62727e00-5466-11eb-8ebb-2ab83443d1de.PNG)
 
 파이참 터미널 창에서
