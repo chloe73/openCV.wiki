@@ -15,3 +15,21 @@ Develop tools > Pycharm > Download
 
 입력을 하면 손쉽게 파이썬으로 opencv를 다룰 수 있다.
 
+### 이미지 테스트 코드
+![3](https://user-images.githubusercontent.com/60957961/104197674-a9617300-5468-11eb-9d1b-80c736168b67.png)
+
+```
+import numpy as np
+ import cv2
+
+ def showImage():
+   imgfile = '본인이 만든 파일명/사진명.jpg'
+   img = cv2.imread(imgfile, cv2.IMREAD_COLOR)
+
+   cv2.imshow('사진명', img)
+   cv2.waitkey(0)
+   cv2.destroyALLWindows()
+
+ showImage()
+```
+
