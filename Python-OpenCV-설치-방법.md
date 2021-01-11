@@ -20,7 +20,7 @@ Develop tools > Pycharm > Download
 
 ```
 import numpy as np
- import cv2
+import cv2
 
  def showImage():
    imgfile = '본인이 만든 파일명/사진명.jpg'
