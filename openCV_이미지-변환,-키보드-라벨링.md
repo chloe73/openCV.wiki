@@ -180,7 +180,7 @@ cv2.destroyAllWindows()
 
 ![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/91a48948-da4a-4ea3-a059-96f3a2c508a2/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/91a48948-da4a-4ea3-a059-96f3a2c508a2/Untitled.png)
 ## 이미지 뒤틀기(어핀 변환, 원근 변환)
-## 어핀 변환(Affine Transform)
+###  어핀 변환(Affine Transform)
 
 어핀 변환은 뒤틀기 방법 중 하나입니다. 말이 어려워 보이지만 아래 예제를 보면 어떤 변환인지 쉽게 이해가 될 겁니다.
 
@@ -221,7 +221,7 @@ cv2.destroyAllWindows()
 
 ![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e3259769-cb69-4d22-b5fd-406d6e0d6510/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e3259769-cb69-4d22-b5fd-406d6e0d6510/Untitled.png)
 
-## 원근 변환(Perspective Transform)
+###  원근 변환(Perspective Transform)
 
 어핀 변환은 이미지를 2차원으로 뒤트는 변환이었습니다. 반면 원근 변환은 이미지를 3차원으로 변환한다고 보시면 됩니다. 멀리 있는 것은 작게 보이고, 가까이 있는 것은 크게 보이는 게 원근법의 원리입니다. 이 **원근법의 원리를 적용해 변환하는 방식이 원근 변환**입니다. 원근 변환에 필요한 변환 행렬을 반환해주는 함수는 아래와 같습니다.
 
