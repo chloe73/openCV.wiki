@@ -1,7 +1,7 @@
 # ✅이미지 변환[python]
 
     
-# 이미지 변환 - Translation (상하, 좌우 이동)
+##  이미지 변환 - Translation (상하, 좌우 이동)
 
 우선 Transition 이라 하면 이미지를 이동시키는 것입니다. 사진의 이동은 상하(y축), 좌우(x축)로 움직이는 것을 고려하지 앞,뒤(z축)은 고려를 하지 않습니다.
 
@@ -38,7 +38,7 @@ cv2.destroyAllWindows()
 translate 라는 이해하기 쉬운 함수 이름을 쓰기 때문에 명확해 지는 것 같습니다.
 
 ![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d98ced9a-b8fc-4412-9650-9c0d52591d37/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d98ced9a-b8fc-4412-9650-9c0d52591d37/Untitled.png)
-- **이미지 변환 - Rotation**
-- **이미지 변환 - Scaling : Linear Interpolation(선형 보간법)**
-- **이미지 변환 - Flipping(이미지 뒤집기)**
-- **이미지 뒤틀기(어핀 변환, 원근 변환)**
+## 이미지 변환 - Rotation
+## 이미지 변환 - Scaling : Linear Interpolation(선형 보간법)
+## 이미지 변환 - Flipping(이미지 뒤집기)
+## 이미지 뒤틀기(어핀 변환, 원근 변환)
