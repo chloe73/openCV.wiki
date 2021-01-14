@@ -1,11 +1,16 @@
 # ✅이미지 변환[python]
 
+1. 이미지 변환 - Translation (상하, 좌우 이동)
+2. 이미지 변환 - Rotation
+3. 이미지 변환 - Scaling : Linear Interpolation(선형 보간법)
+4. 이미지 변환 - Flipping(이미지 뒤집기)
+5. 이미지 뒤틀기(어핀 변환, 원근 변환) 
     
 ##  이미지 변환 - Translation (상하, 좌우 이동)
 
 우선 Transition 이라 하면 이미지를 이동시키는 것입니다. 사진의 이동은 상하(y축), 좌우(x축)로 움직이는 것을 고려하지 앞,뒤(z축)은 고려를 하지 않습니다.
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d9f3ec94-a375-4fcf-8808-f77b05fd1389/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d9f3ec94-a375-4fcf-8808-f77b05fd1389/Untitled.png)
+![image](https://user-images.githubusercontent.com/50287759/104611677-be3c4180-56c8-11eb-9a2b-1a8abfec77c9.png)
 
 이것을 행렬(Matrix)로 표현하면 위와 같습니다. x축, y축 이동 값을 행렬로 표현해서 cv2.warpAffine 함수를 호출해야 합니다. 아래와 같이...
 
@@ -37,7 +42,7 @@ cv2.destroyAllWindows()
 
 translate 라는 이해하기 쉬운 함수 이름을 쓰기 때문에 명확해 지는 것 같습니다.
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d98ced9a-b8fc-4412-9650-9c0d52591d37/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d98ced9a-b8fc-4412-9650-9c0d52591d37/Untitled.png)
+![image](https://user-images.githubusercontent.com/50287759/104611785-d8761f80-56c8-11eb-8465-73bb712f595b.png)
 ## 이미지 변환 - Rotation
 Rotation에서 신경을 써야 하는 부분은 두가지 입니다.
 
@@ -66,7 +71,7 @@ cv2.imshow("Rotated by 45 Degrees", rotated)
 cv2.waitKey()
 ```
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/c3ea4890-0a43-4c58-891f-4580470d8cfa/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/c3ea4890-0a43-4c58-891f-4580470d8cfa/Untitled.png)
+![image](https://user-images.githubusercontent.com/50287759/104611945-02c7dd00-56c9-11eb-9072-f0db82dd94f7.png)
 
 여기서도 중심점과 각도를 변형하는 행렬(Matrix)를 선언하고, 이것은 warpAffine이라는 어려운 함수를 사용해야 합니다.
 
@@ -92,9 +97,9 @@ cv2.imshow("Rotated by 180 Degrees", rotated)
 cv2.waitKey()
 ```
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/eeec595f-9c43-47d8-b543-5b6d5336a15b/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/eeec595f-9c43-47d8-b543-5b6d5336a15b/Untitled.png)
+![image](https://user-images.githubusercontent.com/50287759/104611979-0b201800-56c9-11eb-921e-65a5728f33e6.png)
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/3e00b574-11ed-40ab-8703-d2e3af2e03a2/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/3e00b574-11ed-40ab-8703-d2e3af2e03a2/Untitled.png)
+![image](https://user-images.githubusercontent.com/50287759/104612004-1115f900-56c9-11eb-98eb-3f0590905d69.png)
 ## 이미지 변환 - Scaling : Linear Interpolation(선형 보간법)
 스케일링이란 Computer Vision에서 가장 흔하게 사용되는 처리 방법 중 하나로, 이미지의 크기를 조절할 수 있다.
 
@@ -178,7 +183,7 @@ cv2.waitKey(0)
 cv2.destroyAllWindows()
 ```
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/91a48948-da4a-4ea3-a059-96f3a2c508a2/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/91a48948-da4a-4ea3-a059-96f3a2c508a2/Untitled.png)
+![image](https://user-images.githubusercontent.com/50287759/104612246-563a2b00-56c9-11eb-8d8a-ffcf5b8fd17c.png)
 ## 이미지 뒤틀기(어핀 변환, 원근 변환)
 ###  어핀 변환(Affine Transform)
 
@@ -219,7 +224,7 @@ cv2.waitKey(0)
 cv2.destroyAllWindows()
 ```
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e3259769-cb69-4d22-b5fd-406d6e0d6510/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e3259769-cb69-4d22-b5fd-406d6e0d6510/Untitled.png)
+![image](https://user-images.githubusercontent.com/50287759/104612382-7cf86180-56c9-11eb-8e70-fe66ffdc26cf.png)
 
 ###  원근 변환(Perspective Transform)
 
@@ -259,4 +264,4 @@ cv2.waitKey(0)
 cv2.destroyAllWindows()
 ```
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/5ed3aea9-cbe7-4c59-874e-d6fe554dcd31/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/5ed3aea9-cbe7-4c59-874e-d6fe554dcd31/Untitled.png)
+![image](https://user-images.githubusercontent.com/50287759/104612410-841f6f80-56c9-11eb-808f-e73eeaf7a59a.png)
