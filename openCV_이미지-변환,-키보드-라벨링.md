@@ -6,7 +6,7 @@
 4. 이미지 변환 - Flipping(이미지 뒤집기)
 5. 이미지 뒤틀기(어핀 변환, 원근 변환) 
     
-##  이미지 변환 - Translation (상하, 좌우 이동)
+##  💡이미지 변환 - Translation (상하, 좌우 이동)
 
 우선 Transition 이라 하면 이미지를 이동시키는 것입니다. 사진의 이동은 상하(y축), 좌우(x축)로 움직이는 것을 고려하지 앞,뒤(z축)은 고려를 하지 않습니다.
 
@@ -43,7 +43,7 @@ cv2.destroyAllWindows()
 translate 라는 이해하기 쉬운 함수 이름을 쓰기 때문에 명확해 지는 것 같습니다.
 
 ![image](https://user-images.githubusercontent.com/50287759/104611785-d8761f80-56c8-11eb-8465-73bb712f595b.png)
-## 이미지 변환 - Rotation
+## 💡이미지 변환 - Rotation
 Rotation에서 신경을 써야 하는 부분은 두가지 입니다.
 
 우선 회전을 하는 중심 축을 어디에 둘 것이냐 입니다. Top Left가 될수도 있고, 그림의 중심이 될수도 있습니다.
@@ -100,7 +100,7 @@ cv2.waitKey()
 ![image](https://user-images.githubusercontent.com/50287759/104611979-0b201800-56c9-11eb-921e-65a5728f33e6.png)
 
 ![image](https://user-images.githubusercontent.com/50287759/104612004-1115f900-56c9-11eb-98eb-3f0590905d69.png)
-## 이미지 변환 - Scaling : Linear Interpolation(선형 보간법)
+## 💡이미지 변환 - Scaling : Linear Interpolation(선형 보간법)
 스케일링이란 Computer Vision에서 가장 흔하게 사용되는 처리 방법 중 하나로, 이미지의 크기를 조절할 수 있다.
 
 스케일링 방법으로는 선형(Linear) 보간법, 삼차(Cubic) 보간법, 특정 화소로 지정하는 조정이 대표적이다.
@@ -151,7 +151,7 @@ cv2.destroyAllWindows()
 영상 확대를 위해서는 Cubic interpolation이 적합하며, 축소를 위해서는 영역을 직접 지정하는 것이 적합하다.
 
 Linear, Cubic 방식 모두 1.3배 확대하는 것은 동일하지만, Cubic 방식은 Linear 방식보다 속도가 늦지만 질적인 측면에서는 우수한 점에서 차이를 보인다.
-## 이미지 변환 - Flipping(이미지 뒤집기)
+## 💡이미지 변환 - Flipping(이미지 뒤집기)
 이미지 뒤집기(Flipping)은 매우 간단합니다. X축으로 뒤집기를 할 것인지, Y축으로 할지, 동시에 X, Y축으로 할지만 결정하면 됩니다.
 
 flipCode로 나누는데,
@@ -185,7 +185,7 @@ cv2.destroyAllWindows()
 
 ![image](https://user-images.githubusercontent.com/50287759/104612246-563a2b00-56c9-11eb-8d8a-ffcf5b8fd17c.png)
 ## 이미지 뒤틀기(어핀 변환, 원근 변환)
-###  어핀 변환(Affine Transform)
+###  💡어핀 변환(Affine Transform)
 
 어핀 변환은 뒤틀기 방법 중 하나입니다. 말이 어려워 보이지만 아래 예제를 보면 어떤 변환인지 쉽게 이해가 될 겁니다.
 
@@ -226,7 +226,7 @@ cv2.destroyAllWindows()
 
 ![image](https://user-images.githubusercontent.com/50287759/104612382-7cf86180-56c9-11eb-8e70-fe66ffdc26cf.png)
 
-###  원근 변환(Perspective Transform)
+###  💡원근 변환(Perspective Transform)
 
 어핀 변환은 이미지를 2차원으로 뒤트는 변환이었습니다. 반면 원근 변환은 이미지를 3차원으로 변환한다고 보시면 됩니다. 멀리 있는 것은 작게 보이고, 가까이 있는 것은 크게 보이는 게 원근법의 원리입니다. 이 **원근법의 원리를 적용해 변환하는 방식이 원근 변환**입니다. 원근 변환에 필요한 변환 행렬을 반환해주는 함수는 아래와 같습니다.
 
