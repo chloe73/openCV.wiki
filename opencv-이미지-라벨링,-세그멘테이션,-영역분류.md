@@ -215,7 +215,7 @@ int main()
 # 영역 분할 Watershed (C++)
 
 ```cpp
-#include "opencv2/opencv.hpp:
+#include "opencv2/opencv.hpp"
 #include <time.h>
 using namespace cv;
 using namespace std;
