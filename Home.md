@@ -8,4 +8,4 @@
 
 5. [opencv 이미지 변환, 키보드 라벨링](https://github.com/chloe73/openCV/wiki/openCV_%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B3%80%ED%99%98,-%ED%82%A4%EB%B3%B4%EB%93%9C-%EB%9D%BC%EB%B2%A8%EB%A7%81)
 
-6. [opencv 키보드 라벨링. 세그멘테이션, 영역 분류] (https://github.com/chloe73/openCV/wiki/opencv-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%9D%BC%EB%B2%A8%EB%A7%81,-%EC%84%B8%EA%B7%B8%EB%A9%98%ED%85%8C%EC%9D%B4%EC%85%98,-%EC%98%81%EC%97%AD%EB%B6%84%EB%A5%98)
+6. [opencv 키보드 라벨링. 세그멘테이션, 영역 분류](https://github.com/chloe73/openCV/wiki/opencv-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%9D%BC%EB%B2%A8%EB%A7%81,-%EC%84%B8%EA%B7%B8%EB%A9%98%ED%85%8C%EC%9D%B4%EC%85%98,-%EC%98%81%EC%97%AD%EB%B6%84%EB%A5%98)
