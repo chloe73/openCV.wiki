@@ -47,6 +47,8 @@ cv2.destroyAllWindows()
 ![KakaoTalk_20210121_153604519](https://user-images.githubusercontent.com/60957961/105301527-6ccb0f80-5bfe-11eb-9407-c30b0cefb046.png)
 
 
+
+
 # 👍이미지 라벨링 (C++)
 
 ```
@@ -193,4 +195,17 @@ int main()
 ## 출력 결과
 
 ![KakaoTalk_20210121_155626903](https://user-images.githubusercontent.com/60957961/105313488-4490e000-5c01-11eb-85f0-4b29241da84f.png)
+
+
+
+
+# 컨볼루션 Convolution (Python)
+
+이미지에 커널(마스크)을 컨볼루션하여 블러닝(흐리게), 샤프닝(선명하게) 등의 처리를 할 수 있습니다
+ - 정확하지 않다.
+ - 엄청 흐리게 만들어서 버튼 안의 text를 못 보게 만든다.
+
+## 출력 결과
+
+![convol](https://user-images.githubusercontent.com/60957961/105314806-b5d09300-5c01-11eb-8bac-75d318f606a9.png)
 
