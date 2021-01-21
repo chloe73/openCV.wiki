@@ -209,3 +209,91 @@ int main()
 
 ![convol](https://user-images.githubusercontent.com/60957961/105314806-b5d09300-5c01-11eb-8bac-75d318f606a9.png)
 
+
+
+
+# 영역 분할 Watershed (C++)
+
+```
+#include "opencv2/opencv.hpp:
+#include <time.h>
+using namespace cv;
+using namespace std;
+
+//그레이레벨 영상인 마커 영상을 생성
+//정수형 영상으로 변환
+class WatershedSegmenter{
+private:
+		Mat markers;
+public:
+		void setMarkers(Mat&markerImage)
+		{
+			//정수형 영상 변환
+			markerImage.convertTo(markers,CV_32S);
+		}
+		Mat process(Mat&image)
+		{
+			//워터쉐드 적용
+			watershed(image, markers);
+			markers.convertTo(markers, CV_8U);
+			return markers;
+		}
+};
+
+int main()
+{
+	clock_t begin, end;
+	begin = clock();
+
+	Mat image = imread("test111.jpg", -1);
+	Mat binary;// = imread("umi.jpg", 0);
+	cvtColor(image, binary, CV_BGR2GRAY);
+	threshold(binary, binary, 100, 255, THRESH_BINARY);
+	
+	imshow("originalimage", image);
+	imshow("originalbinary", binary);
+
+//이진 영상은 영상의 여러부분에 속하는 흰색 화소를 많이 포함
+//중요한 객체에 속하는 화소만 남기기 위해 영상을 여러 범 침식
+
+	Mat fg;
+	erode(binary,fg,MAt(),Point(-1,-1),2);
+//침식 함수 시작점 인자인 cv::Point(-1,-1)은 행렬 중심에 있는 시작점을 의미하고
+//구조 요소 안에서 임의로 정의할 수 있다. (5번째 인자는 반복횟수)
+	imshow("fg", fg);
+
+//Identify image pixels without objects
+//원 이진 영상의 큰 팽창인 배경의 화소를 선택
+	Mat bg;
+	dilate(binary, bg, Mat(), Point(-1,-1), 3); //팽창 함수(5번째 인자는 반복 횟수)
+	threshold(bg, bg, 1, 128, THRESH_BINARY_INV); //객체 없는 영상 화소 식별
+	imshow("bg",bg);
+
+//Create markers image //영상을 마커 영상과 조합
+	Mat markers(binary,size(),CV_8U, Scalar(0));
+	markers=fg+bg;
+//워터쉐드 알고리즘에 입력하기 위해 사용하는 입력 영상
+//영상 조합 시 오버로드 된 operator+ 사용
+	imshow("markers", markers);
+
+//Create watershed segmentation object //영상 분할
+	WatershedSegmenter segmenter; //워터쉐드 분할 객체 생성
+	segmenter.setMarkers(markers); //마커를 설정한 후 처리
+
+	Mat result=segmenter.process(image);
+	result.converTo(result, CV_8U);
+	imshow("final_result", result); //워터쉐드 띄워보기
+	end=clcok(); //시간 설정
+	cout<<"수행시간 :"<<((double)(end-begin)/CLOCKS_PER_SEC)<<"sec"<<endl;
+	waitKey(0);
+
+	return 0;
+}
+```
+
+## 출력 결과
+
+![1](https://user-images.githubusercontent.com/60957961/105317107-2b8a2e00-5c05-11eb-9e7c-8c3573de989f.png)
+![2](https://user-images.githubusercontent.com/60957961/105317116-2fb64b80-5c05-11eb-9790-e83e136a66e0.png)
+
+
