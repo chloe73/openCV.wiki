@@ -1,5 +1,51 @@
 # 👍이미지 라벨링 (Python)
+# 컨볼루션 Convolution (Python)
 
+이미지에 커널(마스크)을 컨볼루션하여 블러닝(흐리게), 샤프닝(선명하게) 등의 처리를 할 수 있습니다
+
+## 미디안 블러링을 사용한 코드 /(시행착오) 실패
+ - 정확하지 않다.
+ - 엄청 흐리게 만들어서 버튼 안의 text를 못 보게 만든다는 생각으로 적용함
+```python
+import numpy as np
+import cv2 
+
+src = cv2.imread("C:/Users/ParkSangHoon/Desktop/OpenCV_ img_files/keybord.jpg")
+src_me = cv2.medianBlur(src,9)
+dst = cv2.cvtColor(src_me,cv2.COLOR_BGR2GRAY)
+
+#이진화
+_, th = cv2.threshold(dst, 0, 255, cv2.THRESH_OTSU + cv2.THRESH_BINARY_INV)
+
+dst = cv2.cvtColor(th,cv2.COLOR_GRAY2BGR)
+#stats가 번호가 지정된 객체이다
+_, labels, stats, centroids = cv2.connectedComponentsWithStats(th)
+
+count = 0
+for x,y,w,h,area in stats: # 각각의 객체 정보에 들어가기 위해 반복문. 범위를 1부터 시작한 이유는 배경을 제외
+    if (h,w) < dst.shape:
+        cv2.rectangle(src, (x, y, w, h), (0, 255, 0),1)
+    count += 1
+    string = str(count)
+    cv2.putText(src,string,(x,y),cv2.FONT_HERSHEY_PLAIN,1,(0,0,255),1)
+    
+
+    
+
+cv2.imshow('src', src)
+cv2.imshow('th', th)
+cv2.imshow('dst', dst)
+cv2.waitKey()
+cv2.destroyAllWindows()
+```
+
+## 출력 결과
+
+![convol](https://user-images.githubusercontent.com/60957961/105314806-b5d09300-5c01-11eb-8bac-75d318f606a9.png)
+![주석 2021-01-21 163109](https://user-images.githubusercontent.com/76721795/105317941-3c876f00-5c06-11eb-8de3-3276672d3a3d.jpg)
+
+
+# 가우시안 블러 사용 (성공)
 ```python
 import numpy as np
 import cv2 
@@ -199,15 +245,6 @@ int main()
 
 
 
-# 컨볼루션 Convolution (Python)
-
-이미지에 커널(마스크)을 컨볼루션하여 블러닝(흐리게), 샤프닝(선명하게) 등의 처리를 할 수 있습니다
- - 정확하지 않다.
- - 엄청 흐리게 만들어서 버튼 안의 text를 못 보게 만든다.
-
-## 출력 결과
-
-![convol](https://user-images.githubusercontent.com/60957961/105314806-b5d09300-5c01-11eb-8bac-75d318f606a9.png)
 
 
 
