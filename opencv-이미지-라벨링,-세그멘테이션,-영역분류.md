@@ -96,6 +96,7 @@ cv2.destroyAllWindows()
 
 
 # 👍이미지 라벨링 (C++)
+- 균일한 사진이 아니라서 키보드 라벨링에 실패함 → 그래서 **adaptiveThreshold()함수**를 이용하여 사진을 균일하게 만든 뒤 그 사진을 사용하여 키보드 라벨링에 시도함.
 
 ```cpp
 #include <opencv2/core/core.hpp> 
