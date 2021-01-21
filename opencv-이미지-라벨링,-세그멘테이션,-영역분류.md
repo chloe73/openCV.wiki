@@ -1,6 +1,6 @@
 # 👍이미지 라벨링 (Python)
 
-```
+```python
 import numpy as np
 import cv2 
 
@@ -51,7 +51,7 @@ cv2.destroyAllWindows()
 
 # 👍이미지 라벨링 (C++)
 
-```
+```cpp
 #include <opencv2/core/core.hpp> 
 #include <opencv2/highgui/highgui.hpp> 
 #include <opencv2/imgproc/imgproc.hpp>
@@ -214,7 +214,7 @@ int main()
 
 # 영역 분할 Watershed (C++)
 
-```
+```cpp
 #include "opencv2/opencv.hpp:
 #include <time.h>
 using namespace cv;
