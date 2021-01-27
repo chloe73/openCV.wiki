@@ -53,4 +53,8 @@ Goal : kNN Machine Learning 알고리즘을 이용하여 손글씨 숫자를 인
 
 test data와 학습 data를 이용하여 kNN 알고리즘을 적용하고 그 결과를 return합니다.
 
-먼저 학습을 수행합니다. 학습을 수행하기 위해서 아래와 같이 입력합니다.
+먼저 학습을 수행합니다. 학습을 수행하기 위해서 아래와 같이 입력합니다.   
+    
+[참고 레퍼런스]   
+[kNN을 이용한 숫자 인식 - gramman 0.1 documentation](https://opencv-python.readthedocs.io/en/latest/doc/29.matchDigits/matchDigits.html)
+
