@@ -11,5 +11,6 @@
 6. [opencv 키보드 라벨링. 세그멘테이션, 영역 분류](https://github.com/chloe73/openCV/wiki/opencv-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%9D%BC%EB%B2%A8%EB%A7%81,-%EC%84%B8%EA%B7%B8%EB%A9%98%ED%85%8C%EC%9D%B4%EC%85%98,-%EC%98%81%EC%97%AD%EB%B6%84%EB%A5%98)
 
 ## 2월 프로젝트 진행상황
-1. [2월 1주차 프로젝트 진행상황](https://github.com/chloe73/openCV/wiki/2%EC%9B%94-1%EC%A3%BC%EC%B0%A8_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A7%84%ED%96%89%EC%83%81%ED%99%A9)      
+1. [2월 1주차 프로젝트 진행상황](https://github.com/chloe73/openCV/wiki/2%EC%9B%94-1%EC%A3%BC%EC%B0%A8_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A7%84%ED%96%89%EC%83%81%ED%99%A9)    
+  
 2. [2월 2주차 프로젝트 진행상황](https://github.com/chloe73/openCV/wiki/2%EC%9B%94-2%EC%A3%BC%EC%B0%A8_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A7%84%ED%96%89%EC%83%81%ED%99%A9)    
