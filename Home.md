@@ -16,3 +16,5 @@
 2. [2월 2주차 프로젝트 진행상황](https://github.com/chloe73/openCV/wiki/2%EC%9B%94-2%EC%A3%BC%EC%B0%A8_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A7%84%ED%96%89%EC%83%81%ED%99%A9)    
 
 3. [2월 3주차 프로젝트 진행상황](https://github.com/chloe73/openCV/wiki/2%EC%9B%94-3%EC%A3%BC%EC%B0%A8_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A7%84%ED%96%89%EC%83%81%ED%99%A9)    
+
+4. [프로젝트 최종발표](https://github.com/chloe73/openCV/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%B5%9C%EC%A2%85%EB%B0%9C%ED%91%9C)
